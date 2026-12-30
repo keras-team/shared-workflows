@@ -20,5 +20,12 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: 'Run unit tests'
+      - name: 'Run JS unit tests'
         run: node --test 'scripts/**/*.test.js'
+
+      - name: 'Install uv'
+        # zizmor: ignore[impostor-commit, mismatched-version-comment]
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: 'Run Python unit tests'
+        run: uv run --no-project --with tomlkit python -m unittest discover -s scripts -p '*_test.py' -v
